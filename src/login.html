@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Closer Coach — Sign in</title>
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="brand">Closer<span class="dot">.</span> Coach</div>
+      <h2 style="margin-top:6px">Live AI for sales calls</h2>
+
+      <div class="tabs">
+        <button id="tab-login" class="active">Sign in</button>
+        <button id="tab-signup">Create account</button>
+      </div>
+
+      <div id="form-login">
+        <span class="label">Email</span>
+        <input type="email" id="login-email" placeholder="you@company.com" />
+        <div class="spacer"></div>
+        <span class="label">Password</span>
+        <input type="password" id="login-password" />
+        <div class="spacer"></div>
+        <button id="btn-login" style="width:100%">Sign in</button>
+      </div>
+
+      <div id="form-signup" style="display:none">
+        <span class="label">Name</span>
+        <input type="text" id="su-name" placeholder="What should the AI call you?" />
+        <div class="spacer"></div>
+        <span class="label">Email</span>
+        <input type="email" id="su-email" placeholder="you@company.com" />
+        <div class="spacer"></div>
+        <span class="label">Password</span>
+        <input type="password" id="su-password" />
+        <div class="spacer"></div>
+        <button id="btn-signup" style="width:100%">Create account</button>
+      </div>
+
+      <div class="error" id="auth-error"></div>
+    </div>
+  </div>
+
+  <script>
+    const auth = require('./services/auth');
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const formLogin = document.getElementById('form-login');
+    const formSignup = document.getElementById('form-signup');
+    const err = document.getElementById('auth-error');
+
+    function show(tab) {
+      err.textContent = '';
+      const isLogin = tab === 'login';
+      tabLogin.classList.toggle('active', isLogin);
+      tabSignup.classList.toggle('active', !isLogin);
+      formLogin.style.display = isLogin ? '' : 'none';
+      formSignup.style.display = isLogin ? 'none' : '';
+    }
+    tabLogin.onclick = () => show('login');
+    tabSignup.onclick = () => show('signup');
+
+    document.getElementById('btn-login').onclick = async () => {
+      err.textContent = '';
+      try {
+        await auth.login({
+          email: document.getElementById('login-email').value,
+          password: document.getElementById('login-password').value
+        });
+        location.href = 'dashboard.html';
+      } catch (e) { err.textContent = e.message; }
+    };
+
+    document.getElementById('btn-signup').onclick = async () => {
+      err.textContent = '';
+      try {
+        await auth.signup({
+          name: document.getElementById('su-name').value,
+          email: document.getElementById('su-email').value,
+          password: document.getElementById('su-password').value
+        });
+        location.href = 'dashboard.html';
+      } catch (e) { err.textContent = e.message; }
+    };
+  </script>
+</body>
+</html>

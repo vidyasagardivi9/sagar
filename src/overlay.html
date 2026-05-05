@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Closer Coach Overlay</title>
+  <link rel="stylesheet" href="styles/app.css" />
+  <style>
+    html, body { background: transparent !important; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="root">
+    <div class="overlay-header">
+      <div>
+        <strong style="color:#fff">Closer Coach</strong>
+        <span class="tag" id="status-tag" style="margin-left:8px">listening</span>
+      </div>
+      <div class="ctrls">
+        <button id="btn-clickthrough" title="Toggle click-through (Cmd/Ctrl+Shift+L)">click-thru: off</button>
+        <button id="btn-hide" title="Hide overlay (Cmd/Ctrl+Shift+Space)">hide</button>
+      </div>
+    </div>
+
+    <div class="overlay-body" id="body">
+      <div class="empty" id="empty">
+        Waiting for the prospect to speak…<br/>
+        <span style="font-size:11px">Coaching appears here in real time.</span>
+      </div>
+      <div id="suggestion" style="display:none">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+          <span class="stage-pill" id="stage">discovery</span>
+          <span class="tag" id="last-heard">heard: …</span>
+        </div>
+        <div class="read" id="read"></div>
+        <div class="say" id="say"></div>
+        <div class="why" id="why"></div>
+        <div class="alt" id="alt-wrap" style="display:none">
+          <span class="label-mini">If that doesn't land</span>
+          <span id="alt"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hotkeys">
+      <span><span class="kbd">⌘/Ctrl+Shift+Space</span> hide</span>
+      <span><span class="kbd">⌘/Ctrl+Shift+L</span> click-thru</span>
+      <span><span class="kbd">⌘/Ctrl+Shift+↑/↓</span> opacity</span>
+      <span style="margin-left:auto; opacity:0.6">invisible to screen share</span>
+    </div>
+  </div>
+
+  <script src="renderer/overlay.js"></script>
+</body>
+</html>

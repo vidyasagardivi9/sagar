@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Closer Coach — Control</title>
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px">
+      <div>
+        <div class="brand">Closer<span class="dot">.</span> Coach</div>
+        <h2 id="hello" style="margin-top:4px">Live AI for sales calls</h2>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <span id="status-pill" class="status-pill"><span class="dot"></span><span id="status-text">idle</span></span>
+        <button class="secondary" id="btn-logout">Sign out</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 style="margin-bottom:14px">API keys</h1>
+      <div class="mut" style="margin-bottom:14px">Stored locally on this machine. Never leaves your device.</div>
+      <span class="label">Anthropic (Claude) — required</span>
+      <input type="password" id="anthropic-key" placeholder="sk-ant-..." />
+      <div class="spacer"></div>
+      <span class="label">Deepgram — required for live transcription</span>
+      <input type="password" id="deepgram-key" placeholder="dg_..." />
+      <div class="spacer"></div>
+      <button id="btn-save-keys">Save keys</button>
+      <span id="keys-saved" class="ok" style="margin-left:10px"></span>
+    </div>
+
+    <div class="card">
+      <h1 style="margin-bottom:14px">Offer & script</h1>
+      <div class="mut" style="margin-bottom:14px">Drop your offer one-pager, sales script, or training transcript. Claude will lean on this language during the call.</div>
+      <span class="label">Product / offer summary</span>
+      <textarea id="product-context" placeholder="What you sell, who it's for, the price, the typical objections, the close..."></textarea>
+      <div class="spacer"></div>
+      <span class="label">Preloaded script / training module</span>
+      <div class="row">
+        <input type="text" id="script-name" placeholder="No file loaded" disabled class="grow-2" />
+        <button id="btn-pick-script" class="secondary">Upload .txt / .md / .pdf</button>
+        <button id="btn-clear-script" class="secondary">Clear</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="btn-save-context">Save context</button>
+      <span id="ctx-saved" class="ok" style="margin-left:10px"></span>
+    </div>
+
+    <div class="card">
+      <h1 style="margin-bottom:6px">Live coaching</h1>
+      <div class="mut" style="margin-bottom:14px">
+        Click <strong>Start</strong>, then in the OS picker share the Zoom / Meet / Teams window <strong>with audio enabled</strong>. The overlay floats on top, stays invisible to screen share, and updates as the call goes.
+      </div>
+      <div class="row" style="margin-bottom:14px">
+        <button id="btn-start">Start listening</button>
+        <button id="btn-stop" class="danger" disabled>Stop</button>
+        <button id="btn-show-overlay" class="secondary">Show overlay</button>
+      </div>
+      <span class="label">Live transcript</span>
+      <div id="transcript" class="transcript"></div>
+      <div class="mut" style="margin-top:10px; font-size:12px">
+        Hotkeys —
+        <span class="kbd">Cmd/Ctrl+Shift+Space</span> show/hide overlay ·
+        <span class="kbd">Cmd/Ctrl+Shift+L</span> click-through ·
+        <span class="kbd">Cmd/Ctrl+Shift+K</span> open this window ·
+        <span class="kbd">Cmd/Ctrl+Shift+↑/↓</span> opacity
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer/dashboard.js"></script>
+</body>
+</html>
